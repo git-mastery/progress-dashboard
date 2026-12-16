@@ -9,7 +9,7 @@ import {
 import { EXERCISES_DIRECTORY_URL, ExerciseStatus } from "@/constants";
 import Spinner from "@/components/ui/Spinner";
 import { useCallback, useMemo } from "react";
-import { useParams } from "react-router";
+import { Navigate, useParams } from "react-router";
 import { useQueryClient } from "react-query";
 
 type UserProblemSetStatus = string;
@@ -141,4 +141,14 @@ function DashboardPage() {
   );
 }
 
-export default DashboardPage;
+function DashboardRoute() {
+  const { username } = useParams();
+
+  if (username === "[[username]]") {
+    return <Navigate to="/" replace />;
+  }
+
+  return <DashboardPage />;
+}
+
+export default DashboardRoute;
